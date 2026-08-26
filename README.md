@@ -1,28 +1,16 @@
 <div align="center">
-    <a target="_blank" href="https://www.youtube.com/@genieincodebottle"><img src="https://img.shields.io/badge/YouTube-11.4K-blue"></a>&nbsp;
-    <a target="_blank" href="https://www.linkedin.com/in/rajesh-srivastava"><img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social"></a>&nbsp;
-    <a target="_blank" href="https://www.instagram.com/genieincodebottle/"><img src="https://img.shields.io/badge/51K-C13584?style=flat-square&labelColor=C13584&logo=instagram&logoColor=white&link=https://www.instagram.com/eduardopiresbr/"></a>
-    <a target="_blank" href="https://x.com/zero2nn"><img src="https://img.shields.io/twitter/url/https/twitter.com/cloudposse.svg?style=social&label=%20%40zero2nn"></a>
-    <h3><a target="_blank" href="https://github.com/genieincodebottle/generative-ai/blob/main/GenAI_Roadmap.md">👉 GenAI Roadmap - 2025</a></h3>
-</div>
-
-<div align="center">
     <img src="./images/rag-app.png" alt="RAG App on"/>
 </div>
 
 ### End-to-End RAG App with Evaluation on AWS, Integrating Web Search via Remote MCP Server
 
-Terraform-based **Infrastructure as Code (IaC)** to deploy a complete AWS backend for a Retrieval-Augmented Generation (RAG) application. It integrates with Google’s free-tier Gemini Pro and Embedding models for AI powered document querying and includes a Streamlit UI with token-based authentication for interacting with the app.
+Terraform-based **Infrastructure as Code (IaC)** to deploy a complete AWS backend for a Retrieval-Augmented Generation (RAG) application. It integrates with Google's free-tier Gemini Pro and Embedding models for AI powered document querying and includes a Streamlit UI with token-based authentication for interacting with the app.
 
-👉 Related Remote MCP Server: [Web Search using SerpAPI](https://github.com/genieincodebottle/rag-app-on-aws/tree/main/mcp_servers)  Remote MCP Server based on Streaming Http Transport protocol for Real Time Web Search. It's located within the `mcp_servers/` directory of this repository.
+👉 Related Remote MCP Server: [Web Search using SerpAPI](./mcp_servers) Remote MCP Server based on Streaming Http Transport protocol for Real Time Web Search. It's located within the `mcp_servers/` directory of this repository.
 
-👉 Related UI: [RAG UI (Streamlit Frontend)](https://github.com/genieincodebottle/rag-app-on-aws/tree/main/rag_ui)  A Streamlit-based frontend application designed to interact with the backend infrastructure deployed by this project. It's located within the `rag_ui/` directory of this repository.
+👉 Related UI: [RAG UI (Streamlit Frontend)](./rag_ui) A Streamlit-based frontend application designed to interact with the backend infrastructure deployed by this project. It's located within the `rag_ui/` directory of this repository.
 
 💰 Estimated cost: ~$3 (~₹250) to experiment without the AWS Free Tier, primarily for RDS and NAT Gateway if active.
-
-🎥 YouTube Video: Walkthrough on setting up the application, building, deploying, and running it end-to-end 👇
-
-[![Watch the video](https://img.youtube.com/vi/x2P4Ee6PYNg/0.jpg)](https://www.youtube.com/watch?v=x2P4Ee6PYNg)
 
 ---
 
@@ -76,7 +64,7 @@ This network architecture ensures that sensitive operations and data are process
 
 ### 🔁 AWS Infra Provisioning Flow Diagram
 
-🗺️ [Infra Provisioning Lifecycle Flow](https://github.com/genieincodebottle/rag-app-on-aws/blob/main/images/infra_provisioning_sequence.png) (Illustrates the Terraform provisioning sequence)
+🗺️ [Infra Provisioning Lifecycle Flow](./images/infra_provisioning_sequence.png) (Illustrates the Terraform provisioning sequence)
 
 ---
 
@@ -253,23 +241,17 @@ Configuration for each environment (Terraform variables, backend configuration) 
 
 #### 🔐 Set Up GitHub Repo for Build & Deployment
 
-1. Fork the Repository
-   
-   👉 https://github.com/genieincodebottle/rag-app-on-aws
- 
-   ![github-fork](./images/github-fork.png)
-
-2. Clone to Your Local Machine:
+1. Clone the Repository:
 
     ```
-    git clone https://github.com/<your-github-username>/rag-app-on-aws.git
+    git clone https://github.com/Rutwiksai/RAG-ON-AWS.git
     ```
-3. Customize Project Configuration:
+2. Customize Project Configuration:
 
    Update the following fields in environments/<stage>/terraform.tfvars:
 
    * `project_name = "<your-project-name>"` – to avoid global resource name conflicts (e.g., S3 buckets).
-   * `github_repo = "<your-github-username>/rag-app-on-aws"` – for CI/CD pipeline setup.
+   * `github_repo = "Rutwiksai/RAG-ON-AWS"` – for CI/CD pipeline setup.
    * `alert_email = "<your-email>"` – for receiving deployment alerts.
 
      <img src="./images/terraform.png" alt="security-credentials" width="600" height="400"/>
@@ -309,7 +291,7 @@ Configuration for each environment (Terraform variables, backend configuration) 
     ![secret-manager](./images/secret-manager.png)
 
 **To Add Secrets**:
-Go to your forked GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
+Go to your GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
 
 ![secrets](./images/secret-keys.png)
 
@@ -345,9 +327,9 @@ The repository includes two primary GitHub Actions workflows:
 ### 🚀 Running the Web Search MCP Server (Optional - enables live search if RAG results are insufficient)
 
 ```bash
-git clone https://github.com/genieincodebottle/rag-app-on-aws.git
+git clone https://github.com/Rutwiksai/RAG-ON-AWS.git
 
-cd rag-app-on-aws/mcp_server
+cd RAG-ON-AWS/mcp_server
 
 pip install uv # If uv doesn't exist in your system
 
@@ -395,14 +377,14 @@ Run this command in Windows PowerShell or Git Bash to open an SSH tunnel and exp
 
 ### 🔄 Start Streamlit UI to Try Out the RAG App
 
-👉 UI Readme: https://github.com/genieincodebottle/rag-app-on-aws/rag_ui
+👉 UI Readme: [rag_ui/README.md](./rag_ui)
 
 Once the AWS resources are deployed via the GitHub Actions pipeline, follow these steps to launch the UI and test the application locally.
 
 * Navigate to the rag-ui directory in your cloned repository using the terminal.
 
   ```bash
-  cd rag-app-on-aws/rag_ui
+  cd RAG-ON-AWS/rag_ui
 
   pip install uv # If uv doesn't exist in your system
 
@@ -537,11 +519,10 @@ To remove all AWS resources created by this project for a specific environment:
 ### 🤝 Contributing
 
 Contributions are welcome! Please follow these steps:
-1.  Fork the repository.
-2.  Create a new feature branch (e.g., `git checkout -b feature/new-ai-model-integration`).
-3.  Make your changes and commit them with clear messages (e.g., `git commit -m 'feat: Add support for Claude 3 model'`).
-4.  Push your changes to your forked repository (`git push origin feature/new-ai-model-integration`).
-5.  Open a Pull Request to the `develop` branch of the original repository.
+1.  Create a new feature branch (e.g., `git checkout -b feature/new-ai-model-integration`).
+2.  Make your changes and commit them with clear messages (e.g., `git commit -m 'feat: Add support for Claude 3 model'`).
+3.  Push your branch (`git push origin feature/new-ai-model-integration`).
+4.  Open a Pull Request to the `develop` branch.
 
 ---
 
